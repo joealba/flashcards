@@ -1,4 +1,5 @@
 import SwiftUI
+import SpellingCore
 
 struct ContentView: View {
     @AppStorage("wordListURL") private var wordListURL = WordList.defaultURL

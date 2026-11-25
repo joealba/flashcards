@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		A10000000000000000000042 /* TelemetryDeck in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000041 /* TelemetryDeck */; };
+		A10000000000000000000045 /* SpellingCore in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000044 /* SpellingCore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -31,6 +32,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A10000000000000000000042 /* TelemetryDeck in Frameworks */,
+				A10000000000000000000045 /* SpellingCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -85,6 +87,7 @@
 			name = SpellingTrainer;
 			packageProductDependencies = (
 				A10000000000000000000041 /* TelemetryDeck */,
+				A10000000000000000000044 /* SpellingCore */,
 			);
 			productName = SpellingTrainer;
 			productReference = A10000000000000000000002 /* SpellingTrainer.app */;
@@ -116,6 +119,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				A10000000000000000000040 /* XCRemoteSwiftPackageReference "SwiftSDK" */,
+				A10000000000000000000043 /* XCLocalSwiftPackageReference "Packages/SpellingCore" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A10000000000000000000004 /* Products */;
@@ -283,6 +287,13 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		A10000000000000000000043 /* XCLocalSwiftPackageReference "Packages/SpellingCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/SpellingCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		A10000000000000000000040 /* XCRemoteSwiftPackageReference "SwiftSDK" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -299,6 +310,10 @@
 			isa = XCSwiftPackageProductDependency;
 			package = A10000000000000000000040 /* XCRemoteSwiftPackageReference "SwiftSDK" */;
 			productName = TelemetryDeck;
+		};
+		A10000000000000000000044 /* SpellingCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SpellingCore;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

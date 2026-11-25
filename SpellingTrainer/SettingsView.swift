@@ -1,4 +1,5 @@
 import SwiftUI
+import SpellingCore
 
 struct SettingsView: View {
     @Binding var wordListURL: String

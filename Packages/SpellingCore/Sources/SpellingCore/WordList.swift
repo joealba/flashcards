@@ -1,14 +1,9 @@
 import Foundation
 
-enum WordList {
-    /// Put your gist's link here to ship the app with a word list already set up.
-    /// It can also be entered or changed on the app's Settings screen.
-    /// Example: "https://gist.github.com/<user>/<gist-id>"
-    static let defaultURL = "https://gist.github.com/joealba/efb9c91da76ad1a5d97b8b6ebaabc19d"
-
+public enum WordList {
     /// Turns the text of a word list into words: one per line, blank lines and
     /// lines starting with `#` skipped, duplicates (ignoring case) dropped.
-    static func parse(_ text: String) -> [String] {
+    public static func parse(_ text: String) -> [String] {
         let trimSet = CharacterSet.whitespaces.union(CharacterSet(charactersIn: "\u{FEFF}"))
         var seen = Set<String>()
         return text
@@ -21,7 +16,7 @@ enum WordList {
     /// The URL to download a word list from, or nil if `input` isn't an https link.
     /// A gist page link (https://gist.github.com/<user>/<id>) becomes the link to
     /// its latest raw text, so editing the gist updates the app.
-    static func rawURL(from input: String) -> URL? {
+    public static func rawURL(from input: String) -> URL? {
         let trimmed = input.trimmingCharacters(in: .whitespacesAndNewlines)
         guard var components = URLComponents(string: trimmed),
               components.scheme?.lowercased() == "https",

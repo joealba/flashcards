@@ -1,4 +1,5 @@
 import Foundation
+import SpellingCore
 import Observation
 
 /// Downloads the word list and keeps a saved copy so studying works offline.

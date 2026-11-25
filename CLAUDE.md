@@ -9,8 +9,11 @@ Keep this file current: when a command, version, ID or process below changes, up
 | Path | Purpose |
 |---|---|
 | `SpellingTrainer/` | All app sources and assets. The Xcode group **syncs with the folder** (objectVersion 77), so new files added here join the target automatically; no project edits are needed. |
-| `SpellingTrainer/WordList.swift` | Parses the list text; converts gist page links to raw links; `defaultURL` is the built-in gist |
-| `SpellingTrainer/WordDeck.swift` | Shuffle logic: each word once per round, no repeat across a round boundary |
+| `Packages/SpellingCore/` | Local Swift package with the pure logic and its tests; the app links its `SpellingCore` library |
+| `Packages/SpellingCore/Sources/SpellingCore/WordList.swift` | Parses the list text; converts gist page links to raw links |
+| `Packages/SpellingCore/Sources/SpellingCore/WordDeck.swift` | Shuffle logic: each word once per round, no repeat across a round boundary |
+| `Packages/SpellingCore/Tests/SpellingCoreTests/` | Swift Testing tests for `WordList` and `WordDeck` |
+| `SpellingTrainer/WordListDefaults.swift` | `WordList.defaultURL`, the built-in gist link (app-specific, so it's not in the package) |
 | `SpellingTrainer/WordStore.swift` | Downloads the list and keeps an offline copy in UserDefaults |
 | `SpellingTrainer/ContentView.swift` | Main screen: card, swipe gesture, quiz mode |
 | `SpellingTrainer/SettingsView.swift` | List link and quiz-mode switch (applied on Save) |
@@ -31,7 +34,7 @@ Keep this file current: when a command, version, ID or process below changes, up
 - **Xcode:** 26.6, on a macOS 27 beta
 - **Display name:** "Spelling Champ" (`INFOPLIST_KEY_CFBundleDisplayName`). The App Store Connect name is limited to 30 characters.
 - **Word list:** https://gist.github.com/joealba/efb9c91da76ad1a5d97b8b6ebaabc19d. One word per line; `#` lines are skipped. Editing the gist updates the app with no new build, though GitHub's raw cache can take about 5 minutes.
-- **Dependencies:** one Swift package, TelemetryDeck `SwiftSDK` (up to next major from 2.14.2). `Package.resolved` is committed at `SpellingTrainer.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/`.
+- **Dependencies:** the local `Packages/SpellingCore` package, plus one remote Swift package, TelemetryDeck `SwiftSDK` (up to next major from 2.14.2). `Package.resolved` is committed at `SpellingTrainer.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/`.
 - **Analytics signals:**
   - `WordList.loaded`
   - `WordList.loadFailed`
@@ -67,14 +70,13 @@ xcrun simctl spawn "$SIM" defaults write com.joealba.SpellingChampion quizMode -
 
 ### Tests
 
-There is **no test target yet**. To check changes, build for the simulator and launch the app. The pure logic in `WordList.swift` and `WordDeck.swift` has no UIKit/SwiftUI dependencies, so it is the first candidate for an XCTest or Swift Testing target. Once a test target exists, run:
-
 ```sh
-xcodebuild test -project SpellingTrainer.xcodeproj -scheme SpellingTrainer \
-  -destination "platform=iOS Simulator,name=iPhone 17"
+swift test --package-path Packages/SpellingCore    # runs on the Mac in seconds; no simulator
 ```
 
-and update this section.
+- **What's tested:** the logic in `SpellingCore` (list parsing, gist link conversion, shuffle rounds), using Swift Testing (`import Testing`, `@Test`, `#expect`). Put new non-UI logic in the package, as `public` API, and test it there.
+- **Before committing:** run `swift test`, the simulator build, and a quick launch of the app. The UI has no automated tests.
+- **Why no simulator test target:** on this macOS 27 beta with Xcode 26.6, `xcodebuild test` on the simulator fails ("The test runner hung before establishing connection", 0 test sessions in testmanagerd). That's why the testable code lives in a package. Revisit a UI or hosted test target after upgrading Xcode.
 
 ### Bump versions
 
@@ -135,4 +137,4 @@ To update Xcode or the simulator runtime: install the new Xcode, then run `xcode
 - **Remote:** `git@github.com:joealba/flashcards.git` (private; push over SSH, since HTTPS has no saved login). Default branch `main`.
 - **Settings:** prefer `INFOPLIST_KEY_*` build settings over new Info.plist entries. Use `Config/Info.plist` only for custom keys that need values from xcconfig files.
 - **UI:** user-facing text is aimed at a 5th grader. Keep it short and friendly. Don't hyphenate or wrap words on the card (`lineLimit(1)` with `minimumScaleFactor`).
-- **Swift 6:** strict concurrency. `WordStore` is `@MainActor @Observable`. Keep pure logic (`WordList`, `WordDeck`) free of UI imports so it stays testable.
+- **Swift 6:** strict concurrency. `WordStore` is `@MainActor @Observable`. Keep pure logic in `Packages/SpellingCore` (Foundation only, no UI imports) so it stays testable with `swift test`. App files that use it need `import SpellingCore`.
