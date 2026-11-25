@@ -40,6 +40,7 @@ final class WordStore {
     func load(from link: String) async {
         guard let url = WordList.rawURL(from: link) else {
             status = .failed("That doesn't look like a valid https:// link.")
+            Analytics.wordListFailed(reason: "invalidLink")
             return
         }
         // A saved list from a different link isn't a stand-in for this one.
@@ -65,14 +66,23 @@ final class WordStore {
             defaults.set(words, forKey: Self.savedWordsKey)
             defaults.set(url.absoluteString, forKey: Self.savedURLKey)
             status = .loaded
+            Analytics.wordListLoaded(wordCount: words.count)
         } catch {
             status = .failed((error as? LoadError)?.message ?? error.localizedDescription)
+            Analytics.wordListFailed(reason: (error as? LoadError)?.analyticsReason ?? "network")
         }
     }
 
     private enum LoadError: Error {
         case badStatus(Int)
         case noWords
+
+        var analyticsReason: String {
+            switch self {
+            case .badStatus(let code): "http\(code)"
+            case .noWords: "noWords"
+            }
+        }
 
         var message: String {
             switch self {

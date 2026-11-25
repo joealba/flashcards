@@ -157,11 +157,15 @@ struct ContentView: View {
 
     private func nextWord() {
         speaker.stop()
+        let round = store.deck.round
         withAnimation(.snappy(duration: 0.3)) {
             store.advance()
             cardID += 1
             dragOffset = 0
             isRevealed = false
+        }
+        if store.deck.round > round {
+            Analytics.roundCompleted(wordCount: store.deck.count, quizMode: quizMode)
         }
         startQuizCard()
     }

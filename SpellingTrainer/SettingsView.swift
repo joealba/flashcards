@@ -49,6 +49,9 @@ struct SettingsView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
                         wordListURL = trimmedDraft
+                        if draftQuizMode != quizMode {
+                            Analytics.quizModeChanged(enabled: draftQuizMode)
+                        }
                         quizMode = draftQuizMode
                         dismiss()
                     }

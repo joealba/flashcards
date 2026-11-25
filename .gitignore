@@ -3,3 +3,6 @@ xcuserdata/
 DerivedData/
 build/
 *.xcuserstate
+
+# Local secrets (TelemetryDeck App ID). See Config/Secrets.example.xcconfig.
+Config/Secrets.xcconfig
