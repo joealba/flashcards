@@ -118,6 +118,31 @@ xcodebuild -exportArchive -archivePath build/SpellingTrainer.xcarchive \
 - **Contract errors:** an error like `PLATFORM_NOT_ALLOWED_DUE_TO_CONTRACT_STATE` means an agreement isn't accepted. Accept it at developer.apple.com/account and in App Store Connect → Business. Nothing in the code needs changing.
 - **Privacy answers:** if data collection changes, update `PrivacyInfo.xcprivacy` and the App Privacy answers in App Store Connect. Currently declared: Product Interaction and Other Diagnostic Data, for analytics only, not linked to anyone and not used for tracking.
 
+### App Store screenshots and listing
+
+The listing text, review notes and privacy answers are in `AppStore/metadata.md`. Screenshots are in `AppStore/screenshots/`: iPhone 6.9" (iPhone 17 Pro Max, 1320×2868) and iPad 13" (iPad Pro 13-inch M5, 2064×2752), three each (word, quiz, dark). To retake them after a UI change, first build for the simulator, then:
+
+```sh
+APP=build/dd/Build/Products/Debug-iphonesimulator/SpellingTrainer.app; BID=com.joealba.SpellingChampion
+shot() { D="$1"; N=$2
+  xcrun simctl boot "$D" 2>/dev/null; xcrun simctl bootstatus "$D" -b >/dev/null
+  xcrun simctl status_bar "$D" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
+  xcrun simctl install "$D" $APP; xcrun simctl terminate "$D" $BID 2>/dev/null
+  xcrun simctl ui "$D" appearance light; xcrun simctl spawn "$D" defaults write $BID quizMode -bool NO
+  xcrun simctl launch "$D" $BID >/dev/null; sleep 6; xcrun simctl io "$D" screenshot AppStore/screenshots/$N-1-word.png
+  xcrun simctl terminate "$D" $BID; xcrun simctl spawn "$D" defaults write $BID quizMode -bool YES
+  xcrun simctl launch "$D" $BID >/dev/null; sleep 5; xcrun simctl io "$D" screenshot AppStore/screenshots/$N-2-quiz.png
+  xcrun simctl terminate "$D" $BID; xcrun simctl spawn "$D" defaults write $BID quizMode -bool NO; xcrun simctl ui "$D" appearance dark
+  xcrun simctl launch "$D" $BID >/dev/null; sleep 5; xcrun simctl io "$D" screenshot AppStore/screenshots/$N-3-dark.png
+  xcrun simctl terminate "$D" $BID; xcrun simctl ui "$D" appearance light; }
+shot "iPhone 17 Pro Max" iphone-6.9
+shot "iPad Pro 13-inch (M5)" ipad-13
+```
+
+If two simulators share a name (this Mac has two "iPad Pro 13-inch (M5)"), pass the UDID from `xcrun simctl list devices available` instead of the name. The screenshots were taken on `3829E34F-863A-4E6A-84C2-6CFEA6CB69A2`.
+
+Then look at every image for system banners (e.g. "Ready for Apple Intelligence" on a newly booted simulator) and retake any that have one. The privacy policy and support pages are public gists, linked in `metadata.md`.
+
 ### Upgrade dependencies
 
 ```sh

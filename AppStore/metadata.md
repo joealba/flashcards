@@ -1,0 +1,95 @@
+# App Store listing — Spelling Champion Trainer
+
+Copy these into App Store Connect. Lengths are checked against Apple's limits (in brackets).
+
+## App Information
+
+- **Name** [30]: Spelling Champion Trainer
+- **Subtitle** [30]: Practice your weekly words
+- **Primary category:** Education
+- **Secondary category:** (none)
+- **Kids category:** do **not** select. It forbids most third-party analytics, and the app uses TelemetryDeck.
+- **Content rights:** No, the app doesn't contain, show or access third-party content.
+- **Privacy Policy URL:** https://gist.github.com/joealba/d7192b0b9c831293a80aed7be5c5ac88
+
+## Age rating
+
+Answer **None** / **No** to every question (no violence, mature themes, gambling, contests, user-generated content, web browsing, messaging or ads). Result: **4+**.
+
+## App Privacy
+
+Data collected: **yes**.
+
+| Data type | Used for | Linked to user | Tracking |
+|---|---|---|---|
+| Usage Data → Product Interaction | Analytics | No | No |
+| Diagnostics → Other Diagnostic Data | Analytics | No | No |
+
+## Pricing and Availability
+
+Free. All countries, or the US only if you prefer.
+
+## Version 1.0
+
+**Promotional text** [170]:
+
+Get ready for spelling tests! Hear each word, spell it, then tap to check. Practice the list in a new random order every round.
+
+**Description** [4000]:
+
+Spelling Champion Trainer helps students practice their spelling words one card at a time.
+
+HOW IT WORKS
+• Each word appears on a big, easy-to-read card.
+• Swipe left for the next word. Words come in a random order, and every word is shown once before the list starts over.
+• Tap "Say the word" to hear it read aloud.
+
+QUIZ MODE
+Turn on Quiz mode in Settings to practice like a real spelling test. The app reads each word aloud while the card stays hidden. Spell it on paper or out loud, then tap the card to check your answer.
+
+USE YOUR OWN WORD LIST
+The app comes with a fifth-grade practice list. Parents and teachers can use their own list instead: put one word per line in a public GitHub gist or any plain-text file on the web, and paste the link into Settings. When you update the list, the app picks up the new words. The last list is saved, so practice works offline too.
+
+PRIVATE BY DESIGN
+• No accounts, no ads, no in-app purchases.
+• No personal information is collected.
+• Anonymous usage counts (like how many practice rounds are finished) help improve the app. They never include your words, your list link or anything that identifies you.
+
+**Keywords** [100]:
+
+spell,words,test,practice,flashcards,quiz,school,vocabulary,kids,grade,homework,study,bee,teacher
+
+**Support URL:** https://gist.github.com/joealba/50bf78a55a875eb44a99dd21e37c4139
+
+**Marketing URL:** (optional; leave empty)
+
+**Copyright:** 2026 Joe Alba
+
+## App Review information
+
+- **Sign-in required:** No
+- **Contact:** your name, phone and email
+- **Notes:**
+
+> No login or account. On launch the app downloads a public plain-text word list from a GitHub gist (one word per line) and shows the words one at a time. Swipe left on the card for the next word; "Say the word" uses on-device text-to-speech. Settings (gear icon, top right) has the list link and a "Quiz mode" switch: in quiz mode each word is spoken while the card is hidden, and tapping the card reveals it. Anonymous analytics via TelemetryDeck (no personal data, no tracking).
+
+## Screenshots
+
+Upload from `AppStore/screenshots/` in this order:
+
+| Slot | iPhone 6.9" (1320×2868) | iPad 13" (2064×2752) |
+|---|---|---|
+| 1 | `iphone-6.9-1-word.png` | `ipad-13-1-word.png` |
+| 2 | `iphone-6.9-2-quiz.png` | `ipad-13-2-quiz.png` |
+| 3 | `iphone-6.9-3-dark.png` | `ipad-13-3-dark.png` |
+
+To retake them, use the simulator steps in CLAUDE.md ("App Store screenshots").
+
+## Links
+
+Both pages are public gists. Edit them on GitHub; the URLs stay the same.
+
+- **Privacy policy:** https://gist.github.com/joealba/d7192b0b9c831293a80aed7be5c5ac88
+- **Support:** https://gist.github.com/joealba/50bf78a55a875eb44a99dd21e37c4139
+
+Update the privacy policy whenever the analytics signals or other data handling change.
