@@ -31,7 +31,9 @@ Keep this file current: when a command, version, ID or process below changes, up
 - **Team:** `F3ZURHHWX9`
 - **Minimum iOS version:** 17.0
 - **Swift:** 6 language mode
-- **Xcode:** 26.6, on a macOS 27 beta
+- **Xcode:** 26.6 (`/Applications/Xcode.app`, the `xcode-select` default), on a macOS 27 beta. `/Applications/Xcode-beta.app` (27.x beta) is also installed. **Never archive releases with Xcode-beta:** App Store Connect accepts beta-SDK builds for TestFlight but won't let them be added to an App Store version, and the build is greyed out with no reason shown. Before uploading, check that the archive's `DTXcodeBuild` has no trailing lowercase letter (e.g. `17F113`, not `27C5035i`):
+  `/usr/libexec/PlistBuddy -c "Print :DTXcodeBuild" build/SpellingTrainer.xcarchive/Products/Applications/SpellingTrainer.app/Info.plist`
+- **SDK deadline:** starting **April 2027**, App Store Connect only accepts builds made with the iOS 27 SDK (Xcode 27+). Upgrade to the *release* Xcode 27 when it ships and before the next upload after that date (build 2 upload warning, 2026-11-27).
 - **Display name:** "Spelling Champ" (`INFOPLIST_KEY_CFBundleDisplayName`). The App Store Connect name is limited to 30 characters.
 - **Word list:** https://gist.github.com/joealba/efb9c91da76ad1a5d97b8b6ebaabc19d. One word per line; `#` lines are skipped. Editing the gist updates the app with no new build, though GitHub's raw cache can take about 5 minutes.
 - **Dependencies:** the local `Packages/SpellingCore` package, plus one remote Swift package, TelemetryDeck `SwiftSDK` (up to next major from 2.14.2). `Package.resolved` is committed at `SpellingTrainer.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/`.
