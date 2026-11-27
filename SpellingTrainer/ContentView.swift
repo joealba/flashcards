@@ -30,6 +30,7 @@ struct ContentView: View {
                     .frame(maxHeight: .infinity)
             }
             .padding()
+            .frame(maxWidth: .infinity)
             .background(Color(.systemGroupedBackground))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -123,6 +124,8 @@ struct ContentView: View {
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }
+        // Keep the card phone-sized on iPad so the word stays the focus.
+        .frame(maxWidth: 600)
         .sensoryFeedback(.impact(weight: .light), trigger: cardID)
         .onAppear { startQuizCard() }
         .onChange(of: quizMode) { startQuizCard() }
