@@ -77,11 +77,13 @@ spell,words,test,practice,flashcards,quiz,school,vocabulary,kids,grade,homework,
 
 Upload from `AppStore/screenshots/` in this order:
 
-| Slot | iPhone 6.9" (1320×2868) | iPad 13" (2064×2752) |
-|---|---|---|
-| 1 | `iphone-6.9-1-word.png` | `ipad-13-1-word.png` |
-| 2 | `iphone-6.9-2-quiz.png` | `ipad-13-2-quiz.png` |
-| 3 | `iphone-6.9-3-dark.png` | `ipad-13-3-dark.png` |
+| Slot | iPhone with Dynamic Island, medium (1206×2622), **required** | iPhone with Dynamic Island, large (1320×2868), optional | iPad 13" (2064×2752), required |
+|---|---|---|---|
+| 1 | `iphone-6.3-1-word.png` | `iphone-6.9-1-word.png` | `ipad-13-1-word.png` |
+| 2 | `iphone-6.3-2-quiz.png` | `iphone-6.9-2-quiz.png` | `ipad-13-2-quiz.png` |
+| 3 | `iphone-6.3-3-dark.png` | `iphone-6.9-3-dark.png` | `ipad-13-3-dark.png` |
+
+App Store Connect requires the **medium** Dynamic Island iPhone set; it rejects the listing ("You must upload a screenshot for iPhone with Dynamic Island") if only the large set is uploaded.
 
 To retake them, use the simulator steps in CLAUDE.md ("App Store screenshots").
 

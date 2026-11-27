@@ -120,7 +120,10 @@ xcodebuild -exportArchive -archivePath build/SpellingTrainer.xcarchive \
 
 ### App Store screenshots and listing
 
-The listing text, review notes and privacy answers are in `AppStore/metadata.md`. Screenshots are in `AppStore/screenshots/`: iPhone 6.9" (iPhone 17 Pro Max, 1320×2868) and iPad 13" (iPad Pro 13-inch M5, 2064×2752), three each (word, quiz, dark). To retake them after a UI change, first build for the simulator, then:
+The listing text, review notes and privacy answers are in `AppStore/metadata.md`. Screenshots are in `AppStore/screenshots/`, three per device (word, quiz, dark):
+- **iPhone with Dynamic Island, medium display:** iPhone 17, 1206×2622. **Required** by App Store Connect.
+- **iPhone with Dynamic Island, large display:** iPhone 17 Pro Max, 1320×2868. Optional.
+- **iPad 13-inch:** iPad Pro 13-inch (M5), 2064×2752. Required, because the app supports iPad. To retake them after a UI change, first build for the simulator, then:
 
 ```sh
 APP=build/dd/Build/Products/Debug-iphonesimulator/SpellingTrainer.app; BID=com.joealba.SpellingChampion
@@ -135,6 +138,7 @@ shot() { D="$1"; N=$2
   xcrun simctl terminate "$D" $BID; xcrun simctl spawn "$D" defaults write $BID quizMode -bool NO; xcrun simctl ui "$D" appearance dark
   xcrun simctl launch "$D" $BID >/dev/null; sleep 5; xcrun simctl io "$D" screenshot AppStore/screenshots/$N-3-dark.png
   xcrun simctl terminate "$D" $BID; xcrun simctl ui "$D" appearance light; }
+shot "iPhone 17" iphone-6.3
 shot "iPhone 17 Pro Max" iphone-6.9
 shot "iPad Pro 13-inch (M5)" ipad-13
 ```
