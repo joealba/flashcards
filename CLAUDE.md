@@ -29,9 +29,9 @@ Keep this file current: when a command, version, ID or process below changes, up
 - **Team:** `F3ZURHHWX9`
 - **Minimum iOS version:** 17.0
 - **Swift:** 6 language mode
-- **Xcode:** 26.6 (`/Applications/Xcode.app`, the `xcode-select` default), on a macOS 27 beta. `/Applications/Xcode-beta.app` (27.x beta) is also installed. **Never archive releases with Xcode-beta:** App Store Connect accepts beta-SDK builds for TestFlight but won't let them be added to an App Store version, and the build is greyed out with no reason shown. Before uploading, check that the archive's `DTXcodeBuild` has no trailing lowercase letter (e.g. `17F113`, not `27C5035i`):
+- **Xcode:** 27.2 (build `27B52`, `/Applications/Xcode.app`, the `xcode-select` default), on a macOS 27.3 beta. No Xcode beta is installed. **Never archive releases with an Xcode beta:** App Store Connect accepts beta-SDK builds for TestFlight but won't let them be added to an App Store version, and the build is greyed out with no reason shown. Before uploading, check that the archive's `DTXcodeBuild` has no trailing lowercase letter (e.g. `17F113`, not `27C5035i`):
   `/usr/libexec/PlistBuddy -c "Print :DTXcodeBuild" build/SpellingTrainer.xcarchive/Products/Applications/SpellingTrainer.app/Info.plist`
-- **SDK deadline:** starting **April 2027**, App Store Connect only accepts builds made with the iOS 27 SDK (Xcode 27+). Upgrade to the *release* Xcode 27 when it ships and before the next upload after that date (build 2 upload warning, 2026-11-27).
+- **SDK deadline:** starting **April 2027**, App Store Connect only accepts builds made with the iOS 27 SDK (Xcode 27+). Met since Xcode 27.2 (installed about 2026-12-03).
 - **Display name:** "Spelling Champ" (`INFOPLIST_KEY_CFBundleDisplayName`). The App Store Connect name is limited to 30 characters.
 - **Word list:** https://gist.github.com/joealba/efb9c91da76ad1a5d97b8b6ebaabc19d. One word per line; `#` lines are skipped. Editing the gist updates the app with no new build, though GitHub's raw cache can take about 5 minutes.
 - **Dependencies:** only the local `Packages/SpellingCore` package. No remote packages.
@@ -42,7 +42,7 @@ Keep this file current: when a command, version, ID or process below changes, up
 Run everything from the repository root. `xcode-select` points at `/Applications/Xcode.app`.
 
 ```sh
-# Simulator (iOS 26.5 runtime installed)
+# Simulator (iOS 27.2 runtime installed)
 SIM="iPhone 17"
 
 # Build for the simulator (this is also the compile check)
@@ -69,7 +69,7 @@ swift test --package-path Packages/SpellingCore    # runs on the Mac in seconds;
 
 - **What's tested:** the logic in `SpellingCore` (list parsing, gist link conversion, shuffle rounds, parental gate answers), using Swift Testing (`import Testing`, `@Test`, `#expect`). Put new non-UI logic in the package, as `public` API, and test it there.
 - **Before committing:** run `swift test`, the simulator build, and a quick launch of the app. The UI has no automated tests.
-- **Why no simulator test target:** on this macOS 27 beta with Xcode 26.6, `xcodebuild test` on the simulator fails ("The test runner hung before establishing connection", 0 test sessions in testmanagerd). That's why the testable code lives in a package. Revisit a UI or hosted test target after upgrading Xcode.
+- **Why no simulator test target:** on the macOS 27 beta with Xcode 26.6, `xcodebuild test` on the simulator failed ("The test runner hung before establishing connection", 0 test sessions in testmanagerd). That's why the testable code lives in a package. Not yet rechecked with Xcode 27.2; try a UI or hosted test target again.
 
 ### Bump versions
 
@@ -134,7 +134,7 @@ shot "iPhone 17 Pro Max" iphone-6.9
 shot "iPad Pro 13-inch (M5)" ipad-13
 ```
 
-If two simulators share a name (this Mac has two "iPad Pro 13-inch (M5)"), pass the UDID from `xcrun simctl list devices available` instead of the name. The screenshots were taken on `3829E34F-863A-4E6A-84C2-6CFEA6CB69A2`.
+If two simulators share a name, pass the UDID from `xcrun simctl list devices available` instead of the name. The iOS 27.2 runtime came with "iPhone 17" and "iPad Pro 13-inch (M5)"; "iPhone 17 Pro Max" was created with `xcrun simctl create "iPhone 17 Pro Max" com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max com.apple.CoreSimulator.SimRuntime.iOS-27-2`. On iPadOS 27 the status bar shows the app name; that's expected.
 
 Then look at every image for system banners (e.g. "Ready for Apple Intelligence" on a newly booted simulator) and retake any that have one. The privacy policy and support pages are public gists, linked in `metadata.md`.
 

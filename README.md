@@ -22,7 +22,7 @@ The app converts a gist page link to that gist's latest raw text, so editing the
 
 ## Running
 
-Open `SpellingTrainer.xcodeproj` in Xcode 26, choose your team under *Signing & Capabilities*, then run it on a simulator or a device. The minimum iOS version is 17.
+Open `SpellingTrainer.xcodeproj` in Xcode 27, choose your team under *Signing & Capabilities*, then run it on a simulator or a device. The minimum iOS version is 17.
 
 ## Privacy
 
