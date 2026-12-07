@@ -1,8 +1,0 @@
-// Shared build settings for the SpellingTrainer app target.
-//
-// TelemetryDeck analytics is off unless Config/Secrets.xcconfig sets these.
-// Secrets.xcconfig is git-ignored; copy Secrets.example.xcconfig to create it.
-TELEMETRYDECK_APP_ID =
-TELEMETRYDECK_NAMESPACE =
-
-#include? "Secrets.xcconfig"
