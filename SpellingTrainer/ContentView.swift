@@ -48,7 +48,7 @@ struct ContentView: View {
             }
             .sheet(isPresented: $showingSettings) {
                 ParentalGate {
-                    SettingsView(wordListURL: $wordListURL, quizMode: $quizMode)
+                    SettingsView(wordListURL: $wordListURL)
                 }
             }
             .task(id: wordListURL) {
@@ -90,6 +90,10 @@ struct ContentView: View {
 
     private var flashcards: some View {
         VStack(spacing: 16) {
+            Toggle("Quiz mode", systemImage: "ear", isOn: $quizMode)
+                .fixedSize()
+                .accessibilityHint("Each word is read aloud but hidden. Spell it, then tap the card to check.")
+
             GeometryReader { geo in
                 ZStack {
                     WordCard(word: store.deck.current ?? "", isHidden: isWordHidden)

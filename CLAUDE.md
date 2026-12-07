@@ -16,8 +16,8 @@ Keep this file current: when a command, version, ID or process below changes, up
 | `Packages/SpellingCore/Tests/SpellingCoreTests/` | Swift Testing tests for `WordList`, `WordDeck` and `ParentalGateQuestion` |
 | `SpellingTrainer/WordListDefaults.swift` | `WordList.defaultURL`, the built-in gist link (app-specific, so it's not in the package) |
 | `SpellingTrainer/WordStore.swift` | Downloads the list and keeps an offline copy in UserDefaults |
-| `SpellingTrainer/ContentView.swift` | Main screen: card, swipe gesture, quiz mode |
-| `SpellingTrainer/SettingsView.swift` | List link and quiz-mode switch (applied on Save) |
+| `SpellingTrainer/ContentView.swift` | Main screen: card, swipe gesture, quiz mode switch |
+| `SpellingTrainer/SettingsView.swift` | Word list link (applied on Save); opened only through the parental gate |
 | `SpellingTrainer/ParentalGate.swift` | "Ask a grown-up" math problem shown before Settings opens |
 | `SpellingTrainer/WordSpeaker.swift` | Text-to-speech (`AVSpeechSynthesizer`; plays even with the silent switch on) |
 | `SpellingTrainer/PrivacyInfo.xcprivacy` | Privacy manifest. Declares no collected data; keep it that way (see Kids Category below) |

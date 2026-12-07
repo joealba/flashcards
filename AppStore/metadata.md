@@ -40,7 +40,7 @@ HOW IT WORKS
 • Tap "Say the word" to hear it read aloud.
 
 QUIZ MODE
-Turn on Quiz mode in Settings to practice like a real spelling test. The app reads each word aloud while the card stays hidden. Spell it on paper or out loud, then tap the card to check your answer.
+Flip the Quiz mode switch above the card to practice like a real spelling test. The app reads each word aloud while the card stays hidden. Spell it on paper or out loud, then tap the card to check your answer.
 
 USE YOUR OWN WORD LIST
 The app comes with a fifth-grade practice list. Parents and teachers can use their own list instead: put one word per line in a public GitHub gist or any plain-text file on the web, and paste the link into Settings (grown-ups only: it asks a quick math question first). When you update the list, the app picks up the new words. The last list is saved, so practice works offline too.
@@ -65,7 +65,7 @@ spell,words,test,practice,flashcards,quiz,school,vocabulary,kids,grade,homework,
 - **Contact:** your name, phone and email
 - **Notes:**
 
-> No login or account. On launch the app downloads a public plain-text word list from a GitHub gist (one word per line) and shows the words one at a time. Swipe left on the card for the next word; "Say the word" uses on-device text-to-speech. Settings (gear icon, top right) is behind a parental gate: solve the two-digit multiplication problem shown (for example 23 × 14 = 322) to open it. It has the list link and a "Quiz mode" switch: in quiz mode each word is spoken while the card is hidden, and tapping the card reveals it. No analytics, ads, tracking or third-party SDKs; the app collects no user or device data. Its only network request downloads the plain-text word list.
+> No login or account. On launch the app downloads a public plain-text word list from a GitHub gist (one word per line) and shows the words one at a time. Swipe left on the card for the next word; "Say the word" uses on-device text-to-speech. Settings (gear icon, top right) is behind a parental gate: solve the two-digit multiplication problem shown (for example 23 × 14 = 322) to open it. It has only the word list link. The "Quiz mode" switch above the card is not gated: in quiz mode each word is spoken while the card is hidden, and tapping the card reveals it. No analytics, ads, tracking or third-party SDKs; the app collects no user or device data. Its only network request downloads the plain-text word list.
 
 ## Screenshots
 

@@ -3,9 +3,7 @@ import SpellingCore
 
 struct SettingsView: View {
     @Binding var wordListURL: String
-    @Binding var quizMode: Bool
     @State private var draft = ""
-    @State private var draftQuizMode = false
     @Environment(\.dismiss) private var dismiss
 
     private var trimmedDraft: String {
@@ -34,12 +32,6 @@ struct SettingsView: View {
                 } footer: {
                     Text("Paste the link to a GitHub gist or any plain-text file. Put one word on each line. Lines starting with # are skipped.")
                 }
-
-                Section {
-                    Toggle("Quiz mode", isOn: $draftQuizMode)
-                } footer: {
-                    Text("Each word is read aloud but hidden. Spell it, then tap the card to check.")
-                }
             }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
@@ -50,7 +42,6 @@ struct SettingsView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
                         wordListURL = trimmedDraft
-                        quizMode = draftQuizMode
                         dismiss()
                     }
                     .disabled(!draftIsValid)
@@ -58,7 +49,6 @@ struct SettingsView: View {
             }
             .onAppear {
                 draft = wordListURL
-                draftQuizMode = quizMode
             }
         }
     }
