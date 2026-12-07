@@ -12,11 +12,13 @@ Keep this file current: when a command, version, ID or process below changes, up
 | `Packages/SpellingCore/` | Local Swift package with the pure logic and its tests; the app links its `SpellingCore` library |
 | `Packages/SpellingCore/Sources/SpellingCore/WordList.swift` | Parses the list text; converts gist page links to raw links |
 | `Packages/SpellingCore/Sources/SpellingCore/WordDeck.swift` | Shuffle logic: each word once per round, no repeat across a round boundary |
-| `Packages/SpellingCore/Tests/SpellingCoreTests/` | Swift Testing tests for `WordList` and `WordDeck` |
+| `Packages/SpellingCore/Sources/SpellingCore/ParentalGateQuestion.swift` | Two-digit multiplication problem for the parental gate |
+| `Packages/SpellingCore/Tests/SpellingCoreTests/` | Swift Testing tests for `WordList`, `WordDeck` and `ParentalGateQuestion` |
 | `SpellingTrainer/WordListDefaults.swift` | `WordList.defaultURL`, the built-in gist link (app-specific, so it's not in the package) |
 | `SpellingTrainer/WordStore.swift` | Downloads the list and keeps an offline copy in UserDefaults |
 | `SpellingTrainer/ContentView.swift` | Main screen: card, swipe gesture, quiz mode |
 | `SpellingTrainer/SettingsView.swift` | List link and quiz-mode switch (applied on Save) |
+| `SpellingTrainer/ParentalGate.swift` | "Ask a grown-up" math problem shown before Settings opens |
 | `SpellingTrainer/WordSpeaker.swift` | Text-to-speech (`AVSpeechSynthesizer`; plays even with the silent switch on) |
 | `SpellingTrainer/PrivacyInfo.xcprivacy` | Privacy manifest. Declares no collected data; keep it that way (see Kids Category below) |
 | `Config/ExportOptions.plist` | App Store Connect upload settings for `xcodebuild -exportArchive` |
@@ -33,7 +35,7 @@ Keep this file current: when a command, version, ID or process below changes, up
 - **Display name:** "Spelling Champ" (`INFOPLIST_KEY_CFBundleDisplayName`). The App Store Connect name is limited to 30 characters.
 - **Word list:** https://gist.github.com/joealba/efb9c91da76ad1a5d97b8b6ebaabc19d. One word per line; `#` lines are skipped. Editing the gist updates the app with no new build, though GitHub's raw cache can take about 5 minutes.
 - **Dependencies:** only the local `Packages/SpellingCore` package. No remote packages.
-- **Kids Category (App Review Guideline 1.3):** the app is submitted in the Kids Category. Don't add analytics, ads, tracking or any third-party SDK, and don't send any user or device data anywhere. TelemetryDeck was removed in build 4 for this reason: its SDK sends the device model, time zone and a hashed device ID with every signal.
+- **Kids Category (App Review Guideline 1.3):** the app is submitted in the Kids Category. Don't add analytics, ads, tracking or any third-party SDK, and don't send any user or device data anywhere. TelemetryDeck was removed in build 4 for this reason: its SDK sends the device model, time zone and a hashed device ID with every signal. Settings (which can change the word list link) opens only through `ParentalGate`; put anything else that leaves the app, such as links or purchases, behind it too.
 
 ## Commands
 
@@ -65,7 +67,7 @@ xcrun simctl spawn "$SIM" defaults write com.joealba.SpellingChampion quizMode -
 swift test --package-path Packages/SpellingCore    # runs on the Mac in seconds; no simulator
 ```
 
-- **What's tested:** the logic in `SpellingCore` (list parsing, gist link conversion, shuffle rounds), using Swift Testing (`import Testing`, `@Test`, `#expect`). Put new non-UI logic in the package, as `public` API, and test it there.
+- **What's tested:** the logic in `SpellingCore` (list parsing, gist link conversion, shuffle rounds, parental gate answers), using Swift Testing (`import Testing`, `@Test`, `#expect`). Put new non-UI logic in the package, as `public` API, and test it there.
 - **Before committing:** run `swift test`, the simulator build, and a quick launch of the app. The UI has no automated tests.
 - **Why no simulator test target:** on this macOS 27 beta with Xcode 26.6, `xcodebuild test` on the simulator fails ("The test runner hung before establishing connection", 0 test sessions in testmanagerd). That's why the testable code lives in a package. Revisit a UI or hosted test target after upgrading Xcode.
 

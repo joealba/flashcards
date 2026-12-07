@@ -47,7 +47,9 @@ struct ContentView: View {
                 }
             }
             .sheet(isPresented: $showingSettings) {
-                SettingsView(wordListURL: $wordListURL, quizMode: $quizMode)
+                ParentalGate {
+                    SettingsView(wordListURL: $wordListURL, quizMode: $quizMode)
+                }
             }
             .task(id: wordListURL) {
                 if wordListURL.isEmpty {

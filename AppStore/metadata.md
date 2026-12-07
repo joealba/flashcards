@@ -8,7 +8,7 @@ Copy these into App Store Connect. Lengths are checked against Apple's limits (i
 - **Subtitle** [30]: Practice your weekly words
 - **Primary category:** Education
 - **Secondary category:** (none)
-- **Kids category:** yes, **Ages 9–11**. Guideline 1.3 applies: no analytics, ads or third-party SDKs.
+- **Kids category:** yes, **Ages 9–11**. Guideline 1.3 applies: no analytics, ads or third-party SDKs, and Settings is behind a parental gate.
 - **Content rights:** No, the app doesn't contain, show or access third-party content.
 - **Privacy Policy URL:** https://gist.github.com/joealba/d7192b0b9c831293a80aed7be5c5ac88
 
@@ -43,7 +43,7 @@ QUIZ MODE
 Turn on Quiz mode in Settings to practice like a real spelling test. The app reads each word aloud while the card stays hidden. Spell it on paper or out loud, then tap the card to check your answer.
 
 USE YOUR OWN WORD LIST
-The app comes with a fifth-grade practice list. Parents and teachers can use their own list instead: put one word per line in a public GitHub gist or any plain-text file on the web, and paste the link into Settings. When you update the list, the app picks up the new words. The last list is saved, so practice works offline too.
+The app comes with a fifth-grade practice list. Parents and teachers can use their own list instead: put one word per line in a public GitHub gist or any plain-text file on the web, and paste the link into Settings (grown-ups only: it asks a quick math question first). When you update the list, the app picks up the new words. The last list is saved, so practice works offline too.
 
 PRIVATE BY DESIGN
 • No accounts, no ads, no in-app purchases.
@@ -65,7 +65,7 @@ spell,words,test,practice,flashcards,quiz,school,vocabulary,kids,grade,homework,
 - **Contact:** your name, phone and email
 - **Notes:**
 
-> No login or account. On launch the app downloads a public plain-text word list from a GitHub gist (one word per line) and shows the words one at a time. Swipe left on the card for the next word; "Say the word" uses on-device text-to-speech. Settings (gear icon, top right) has the list link and a "Quiz mode" switch: in quiz mode each word is spoken while the card is hidden, and tapping the card reveals it. No analytics, ads, tracking or third-party SDKs; the app collects no user or device data. Its only network request downloads the plain-text word list.
+> No login or account. On launch the app downloads a public plain-text word list from a GitHub gist (one word per line) and shows the words one at a time. Swipe left on the card for the next word; "Say the word" uses on-device text-to-speech. Settings (gear icon, top right) is behind a parental gate: solve the two-digit multiplication problem shown (for example 23 × 14 = 322) to open it. It has the list link and a "Quiz mode" switch: in quiz mode each word is spoken while the card is hidden, and tapping the card reveals it. No analytics, ads, tracking or third-party SDKs; the app collects no user or device data. Its only network request downloads the plain-text word list.
 
 ## Screenshots
 
