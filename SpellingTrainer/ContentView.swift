@@ -47,7 +47,9 @@ struct ContentView: View {
                 }
             }
             .sheet(isPresented: $showingSettings) {
-                SettingsView(wordListURL: $wordListURL, quizMode: $quizMode)
+                ParentalGate {
+                    SettingsView(wordListURL: $wordListURL)
+                }
             }
             .task(id: wordListURL) {
                 if wordListURL.isEmpty {
@@ -88,6 +90,10 @@ struct ContentView: View {
 
     private var flashcards: some View {
         VStack(spacing: 16) {
+            Toggle("Quiz mode", systemImage: "ear", isOn: $quizMode)
+                .fixedSize()
+                .accessibilityHint("Each word is read aloud but hidden. Spell it, then tap the card to check.")
+
             GeometryReader { geo in
                 ZStack {
                     WordCard(word: store.deck.current ?? "", isHidden: isWordHidden)
@@ -161,15 +167,11 @@ struct ContentView: View {
 
     private func nextWord() {
         speaker.stop()
-        let round = store.deck.round
         withAnimation(.snappy(duration: 0.3)) {
             store.advance()
             cardID += 1
             dragOffset = 0
             isRevealed = false
-        }
-        if store.deck.round > round {
-            Analytics.roundCompleted(wordCount: store.deck.count, quizMode: quizMode)
         }
         startQuizCard()
     }

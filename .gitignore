@@ -4,7 +4,7 @@ DerivedData/
 build/
 *.xcuserstate
 
-# Local secrets (TelemetryDeck App ID). See Config/Secrets.example.xcconfig.
+# No longer used (analytics was removed). Stays ignored so an old local copy is never committed.
 Config/Secrets.xcconfig
 .build/
 .swiftpm/

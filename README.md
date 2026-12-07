@@ -22,13 +22,11 @@ The app converts a gist page link to that gist's latest raw text, so editing the
 
 ## Running
 
-Open `SpellingTrainer.xcodeproj` in Xcode 26, choose your team under *Signing & Capabilities*, then run it on a simulator or a device. The minimum iOS version is 17.
+Open `SpellingTrainer.xcodeproj` in Xcode 27, choose your team under *Signing & Capabilities*, then run it on a simulator or a device. The minimum iOS version is 17.
 
-## Analytics (optional)
+## Privacy
 
-The app sends anonymous usage counts to [TelemetryDeck](https://telemetrydeck.com): lists loaded, load failures, rounds completed and quiz-mode changes. It never sends spelling words, links or personal data.
-
-To turn analytics on, copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` and fill in your TelemetryDeck App ID and namespace. Git ignores `Secrets.xcconfig`. Without that file, the app builds and runs with analytics off. Debug builds show up in TelemetryDeck's **Test Mode**.
+The app is in the App Store Kids Category. It collects no data and has no analytics, ads or third-party SDKs. Its only network request downloads the word list.
 
 ## Releasing to TestFlight
 

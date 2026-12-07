@@ -12,17 +12,15 @@ Keep this file current: when a command, version, ID or process below changes, up
 | `Packages/SpellingCore/` | Local Swift package with the pure logic and its tests; the app links its `SpellingCore` library |
 | `Packages/SpellingCore/Sources/SpellingCore/WordList.swift` | Parses the list text; converts gist page links to raw links |
 | `Packages/SpellingCore/Sources/SpellingCore/WordDeck.swift` | Shuffle logic: each word once per round, no repeat across a round boundary |
-| `Packages/SpellingCore/Tests/SpellingCoreTests/` | Swift Testing tests for `WordList` and `WordDeck` |
+| `Packages/SpellingCore/Sources/SpellingCore/ParentalGateQuestion.swift` | Two-digit multiplication problem for the parental gate |
+| `Packages/SpellingCore/Tests/SpellingCoreTests/` | Swift Testing tests for `WordList`, `WordDeck` and `ParentalGateQuestion` |
 | `SpellingTrainer/WordListDefaults.swift` | `WordList.defaultURL`, the built-in gist link (app-specific, so it's not in the package) |
 | `SpellingTrainer/WordStore.swift` | Downloads the list and keeps an offline copy in UserDefaults |
-| `SpellingTrainer/ContentView.swift` | Main screen: card, swipe gesture, quiz mode |
-| `SpellingTrainer/SettingsView.swift` | List link and quiz-mode switch (applied on Save) |
+| `SpellingTrainer/ContentView.swift` | Main screen: card, swipe gesture, quiz mode switch |
+| `SpellingTrainer/SettingsView.swift` | Word list link (applied on Save); opened only through the parental gate |
+| `SpellingTrainer/ParentalGate.swift` | "Ask a grown-up" math problem shown before Settings opens |
 | `SpellingTrainer/WordSpeaker.swift` | Text-to-speech (`AVSpeechSynthesizer`; plays even with the silent switch on) |
-| `SpellingTrainer/Analytics.swift` | TelemetryDeck signals; does nothing when no App ID is configured |
-| `SpellingTrainer/PrivacyInfo.xcprivacy` | Privacy manifest; update it when adding data collection or SDKs |
-| `Config/Base.xcconfig` | Target build settings base; optionally includes `Secrets.xcconfig` |
-| `Config/Secrets.xcconfig` | **Git-ignored.** TelemetryDeck App ID and namespace. Template: `Secrets.example.xcconfig` |
-| `Config/Info.plist` | Partial Info.plist that passes the xcconfig values to the app; everything else is generated from `INFOPLIST_KEY_*` build settings |
+| `SpellingTrainer/PrivacyInfo.xcprivacy` | Privacy manifest. Declares no collected data; keep it that way (see Kids Category below) |
 | `Config/ExportOptions.plist` | App Store Connect upload settings for `xcodebuild -exportArchive` |
 
 ## Key facts
@@ -31,27 +29,20 @@ Keep this file current: when a command, version, ID or process below changes, up
 - **Team:** `F3ZURHHWX9`
 - **Minimum iOS version:** 17.0
 - **Swift:** 6 language mode
-- **Xcode:** 26.6 (`/Applications/Xcode.app`, the `xcode-select` default), on a macOS 27 beta. `/Applications/Xcode-beta.app` (27.x beta) is also installed. **Never archive releases with Xcode-beta:** App Store Connect accepts beta-SDK builds for TestFlight but won't let them be added to an App Store version, and the build is greyed out with no reason shown. Before uploading, check that the archive's `DTXcodeBuild` has no trailing lowercase letter (e.g. `17F113`, not `27C5035i`):
+- **Xcode:** 27.2 (build `27B52`, `/Applications/Xcode.app`, the `xcode-select` default), on a macOS 27.3 beta. No Xcode beta is installed. **Never archive releases with an Xcode beta:** App Store Connect accepts beta-SDK builds for TestFlight but won't let them be added to an App Store version, and the build is greyed out with no reason shown. Before uploading, check that the archive's `DTXcodeBuild` has no trailing lowercase letter (e.g. `17F113`, not `27C5035i`):
   `/usr/libexec/PlistBuddy -c "Print :DTXcodeBuild" build/SpellingTrainer.xcarchive/Products/Applications/SpellingTrainer.app/Info.plist`
-- **SDK deadline:** starting **April 2027**, App Store Connect only accepts builds made with the iOS 27 SDK (Xcode 27+). Upgrade to the *release* Xcode 27 when it ships and before the next upload after that date (build 2 upload warning, 2026-11-27).
+- **SDK deadline:** starting **April 2027**, App Store Connect only accepts builds made with the iOS 27 SDK (Xcode 27+). Met since Xcode 27.2 (installed about 2026-12-03).
 - **Display name:** "Spelling Champ" (`INFOPLIST_KEY_CFBundleDisplayName`). The App Store Connect name is limited to 30 characters.
 - **Word list:** https://gist.github.com/joealba/efb9c91da76ad1a5d97b8b6ebaabc19d. One word per line; `#` lines are skipped. Editing the gist updates the app with no new build, though GitHub's raw cache can take about 5 minutes.
-- **Dependencies:** the local `Packages/SpellingCore` package, plus one remote Swift package, TelemetryDeck `SwiftSDK` (up to next major from 2.14.2). `Package.resolved` is committed at `SpellingTrainer.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/`.
-- **Analytics signals:**
-  - `WordList.loaded`
-  - `WordList.loadFailed`
-  - `Study.roundCompleted`
-  - `Settings.quizModeChanged`
-
-  Never send spelling words, links or personal data. This is a kids' app: no advertising IDs or tracking SDKs.
-- **Secrets:** never commit `Config/Secrets.xcconfig` or the TelemetryDeck App ID. Without the file, builds succeed with analytics off.
+- **Dependencies:** only the local `Packages/SpellingCore` package. No remote packages.
+- **Kids Category (App Review Guideline 1.3):** the app is submitted in the Kids Category. Don't add analytics, ads, tracking or any third-party SDK, and don't send any user or device data anywhere. TelemetryDeck was removed in build 4 for this reason: its SDK sends the device model, time zone and a hashed device ID with every signal. Settings (which can change the word list link) opens only through `ParentalGate`; put anything else that leaves the app, such as links or purchases, behind it too.
 
 ## Commands
 
 Run everything from the repository root. `xcode-select` points at `/Applications/Xcode.app`.
 
 ```sh
-# Simulator (iOS 26.5 runtime installed)
+# Simulator (iOS 27.2 runtime installed)
 SIM="iPhone 17"
 
 # Build for the simulator (this is also the compile check)
@@ -76,9 +67,9 @@ xcrun simctl spawn "$SIM" defaults write com.joealba.SpellingChampion quizMode -
 swift test --package-path Packages/SpellingCore    # runs on the Mac in seconds; no simulator
 ```
 
-- **What's tested:** the logic in `SpellingCore` (list parsing, gist link conversion, shuffle rounds), using Swift Testing (`import Testing`, `@Test`, `#expect`). Put new non-UI logic in the package, as `public` API, and test it there.
+- **What's tested:** the logic in `SpellingCore` (list parsing, gist link conversion, shuffle rounds, parental gate answers), using Swift Testing (`import Testing`, `@Test`, `#expect`). Put new non-UI logic in the package, as `public` API, and test it there.
 - **Before committing:** run `swift test`, the simulator build, and a quick launch of the app. The UI has no automated tests.
-- **Why no simulator test target:** on this macOS 27 beta with Xcode 26.6, `xcodebuild test` on the simulator fails ("The test runner hung before establishing connection", 0 test sessions in testmanagerd). That's why the testable code lives in a package. Revisit a UI or hosted test target after upgrading Xcode.
+- **Why no simulator test target:** on the macOS 27 beta with Xcode 26.6, `xcodebuild test` on the simulator failed ("The test runner hung before establishing connection", 0 test sessions in testmanagerd). That's why the testable code lives in a package. Not yet rechecked with Xcode 27.2; try a UI or hosted test target again.
 
 ### Bump versions
 
@@ -116,7 +107,7 @@ xcodebuild -exportArchive -archivePath build/SpellingTrainer.xcarchive \
 - **Local export check:** to build an `.ipa` without uploading, use a copy of `ExportOptions.plist` with `destination` set to `export`. Both archive and export were tested and work.
 - **After uploading:** processing takes about 10–30 minutes. Then add the build to the external tester group in App Store Connect → TestFlight. Each build expires after 90 days.
 - **Contract errors:** an error like `PLATFORM_NOT_ALLOWED_DUE_TO_CONTRACT_STATE` means an agreement isn't accepted. Accept it at developer.apple.com/account and in App Store Connect → Business. Nothing in the code needs changing.
-- **Privacy answers:** if data collection changes, update `PrivacyInfo.xcprivacy` and the App Privacy answers in App Store Connect. Currently declared: Product Interaction and Other Diagnostic Data, for analytics only, not linked to anyone and not used for tracking.
+- **Privacy answers:** if data collection changes, update `PrivacyInfo.xcprivacy` and the App Privacy answers in App Store Connect. Currently declared: **Data not collected**.
 
 ### App Store screenshots and listing
 
@@ -143,22 +134,11 @@ shot "iPhone 17 Pro Max" iphone-6.9
 shot "iPad Pro 13-inch (M5)" ipad-13
 ```
 
-If two simulators share a name (this Mac has two "iPad Pro 13-inch (M5)"), pass the UDID from `xcrun simctl list devices available` instead of the name. The screenshots were taken on `3829E34F-863A-4E6A-84C2-6CFEA6CB69A2`.
+If two simulators share a name, pass the UDID from `xcrun simctl list devices available` instead of the name. The iOS 27.2 runtime came with "iPhone 17" and "iPad Pro 13-inch (M5)"; "iPhone 17 Pro Max" was created with `xcrun simctl create "iPhone 17 Pro Max" com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max com.apple.CoreSimulator.SimRuntime.iOS-27-2`. On iPadOS 27 the status bar shows the app name; that's expected.
 
 Then look at every image for system banners (e.g. "Ready for Apple Intelligence" on a newly booted simulator) and retake any that have one. The privacy policy and support pages are public gists, linked in `metadata.md`.
 
-### Upgrade dependencies
-
-```sh
-# Newest stable TelemetryDeck release
-git ls-remote --tags --refs https://github.com/TelemetryDeck/SwiftSDK.git | awk -F/ '{print $3}' | grep -v beta | sort -V | tail -1
-
-# Re-resolve to the newest version allowed (within 2.x)
-rm SpellingTrainer.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
-xcodebuild -resolvePackageDependencies -project SpellingTrainer.xcodeproj
-```
-
-Then build, launch, and commit `Package.resolved` as `build(deps): update TelemetryDeck to X.Y.Z`. A new **major** version (3.x is in beta) means changing `minimumVersion` and `kind` on the `XCRemoteSwiftPackageReference` in `project.pbxproj` and checking the API (`TelemetryDeck.initialize(config:)`, `TelemetryDeck.signal(_:parameters:floatValue:)`).
+### Upgrade Xcode
 
 To update Xcode or the simulator runtime: install the new Xcode, then run `xcodebuild -downloadPlatform iOS`. Change `LastUpgradeCheck` only when Xcode suggests it.
 
@@ -166,6 +146,6 @@ To update Xcode or the simulator runtime: install the new Xcode, then run `xcode
 
 - **Commits:** conventional commits (`feat(scope): …`, `build(xcode): …`, `chore(release): …`). Commit messages don't mention tools. Keep each commit atomic.
 - **Remote:** `git@github.com:joealba/flashcards.git` (private; push over SSH, since HTTPS has no saved login). Default branch `main`.
-- **Settings:** prefer `INFOPLIST_KEY_*` build settings over new Info.plist entries. Use `Config/Info.plist` only for custom keys that need values from xcconfig files.
+- **Settings:** use `INFOPLIST_KEY_*` build settings in `project.pbxproj`; the app has no Info.plist file of its own.
 - **UI:** user-facing text is aimed at a 5th grader. Keep it short and friendly. Don't hyphenate or wrap words on the card (`lineLimit(1)` with `minimumScaleFactor`).
 - **Swift 6:** strict concurrency. `WordStore` is `@MainActor @Observable`. Keep pure logic in `Packages/SpellingCore` (Foundation only, no UI imports) so it stays testable with `swift test`. App files that use it need `import SpellingCore`.
