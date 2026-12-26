@@ -55,6 +55,7 @@ npm run preview     # serve dist/; use this to check install and offline behavio
 
 - **Commits:** conventional commits (`feat(scope): …`, `build(deps): …`). Commit messages don't mention tools. Keep each commit atomic.
 - **Remote:** `git@github.com:joealba/flashcards.git` (public, which free GitHub Pages requires, so never commit secrets; push over SSH, since HTTPS has no saved login). Default branch `main`.
+- **Colors:** taken from the school's site (https://www.spvri.org/): gold `#f9c256`, charcoal `#323236`, periwinkle `#aab6df`, light gray `#f3f3f3`. They're the variables at the top of `src/style.css`. Put charcoal text on gold and periwinkle, never white. Use only the colors, not the school's logo or mascot.
 - **UI:** user-facing text is aimed at a 5th grader. Keep it short and friendly. Don't hyphenate or wrap words on the card; `fitWord` shrinks long ones.
 - **Accessibility:** everything a swipe or tap does also works from the keyboard and a screen reader ("Next word" button, right arrow key, card as a button). A hidden quiz word must not be in the page.
 - **Logic stays testable:** keep `wordList`, `wordDeck` and `wordStore` free of DOM code.

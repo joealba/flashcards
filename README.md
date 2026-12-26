@@ -46,7 +46,7 @@ To host it somewhere else, upload `dist/` to any static host, at the root or in 
 
 To install it on an iPhone or iPad, open the site in Safari and choose *Share → Add to Home Screen*. In Chrome or Edge, use the install button in the address bar or menu.
 
-After a new version is deployed, each device downloads it in the background the next time the app opens, and shows it the time after that.
+After a new version is deployed, each device downloads it in the background the next time the app opens, and shows it the time after that. The home-screen icon may not change on its own. To get a new one, remove the app and add it again; copy any custom word list link from Settings first, in case it's removed too.
 
 ## Moving from the iOS app
 

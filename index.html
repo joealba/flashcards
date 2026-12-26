@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Spelling Champion Trainer</title>
     <meta name="description" content="Practice your spelling words one card at a time." />
-    <!-- These colors match --background in src/style.css and the manifest in vite.config.ts. -->
-    <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <!-- These match --banner in src/style.css. The light one is also in vite.config.ts. -->
+    <meta name="theme-color" content="#f9c256" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#27272b" media="(prefers-color-scheme: dark)" />
     <meta name="apple-mobile-web-app-title" content="Spelling Champ" />
     <link rel="icon" type="image/png" href="/icons/favicon.png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
@@ -22,12 +22,13 @@
       <symbol id="i-speaker" viewBox="0 0 24 24"><path fill="currentColor" d="M11 5 6 9H2v6h4l5 4z" /><path d="M15.54 8.46a5 5 0 0 1 0 7.07" /><path d="M19.07 4.93a10 10 0 0 1 0 14.14" /></symbol>
     </svg>
 
-    <main>
-      <header>
-        <button id="reload" class="round" type="button" aria-label="Reload list"><svg><use href="#i-reload" /></svg></button>
-        <button class="round open-settings" type="button" aria-label="Settings"><svg><use href="#i-gear" /></svg></button>
-      </header>
+    <header>
+      <button id="reload" class="round" type="button" aria-label="Reload list"><svg><use href="#i-reload" /></svg></button>
       <h1>Fifth grade spelling champion trainer</h1>
+      <button class="round open-settings" type="button" aria-label="Settings"><svg><use href="#i-gear" /></svg></button>
+    </header>
+
+    <main>
       <p id="notice" class="small" role="status"></p>
 
       <section id="flashcards" hidden>
@@ -46,9 +47,12 @@
 
         <div class="actions">
           <button id="say" class="primary" type="button"><svg><use href="#i-speaker" /></svg><span id="say-label"></span></button>
-          <button id="next" type="button">Next word</button>
+          <button id="next" class="secondary" type="button">Next word</button>
         </div>
-        <p id="progress"></p>
+        <div class="progress">
+          <p id="progress"></p>
+          <div class="track" aria-hidden="true"><div id="progress-bar"></div></div>
+        </div>
         <p id="hint" class="small"></p>
       </section>
 
@@ -61,7 +65,7 @@
         <h2>Couldn't load the words</h2>
         <p id="failed-message" role="alert"></p>
         <button id="retry" class="primary" type="button">Try again</button>
-        <button class="open-settings" type="button">Change link</button>
+        <button class="secondary open-settings" type="button">Change link</button>
       </section>
 
       <section id="empty" class="message" hidden>
