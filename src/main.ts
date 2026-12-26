@@ -7,7 +7,7 @@ import { WordStore } from './wordStore'
 const LIST_URL_KEY = 'wordListURL'
 const QUIZ_MODE_KEY = 'quizMode'
 const MAX_WORD_PX = 64
-const MIN_WORD_PX = 19
+const MIN_WORD_PX = 16
 
 function element<T extends HTMLElement = HTMLElement>(id: string): T {
   const found = document.getElementById(id)
@@ -63,6 +63,7 @@ function render(): void {
   element('say-label').textContent = quizMode && !isWaitingToSpeak ? 'Say it again' : 'Say the word'
   element('progress').textContent =
     `Word ${deck.position + 1} of ${deck.count}` + (deck.round > 1 ? ` · Round ${deck.round}` : '')
+  element('progress-bar').style.width = `${((deck.position + 1) / deck.count) * 100}%`
   element('hint').textContent = isWaitingToSpeak
     ? 'Tap the card to hear the word'
     : isWordHidden
@@ -112,6 +113,9 @@ function revealWord(): void {
   if (!quizMode || isRevealed) return
   isRevealed = true
   render()
+  if (!prefersReducedMotion()) {
+    word.animate([{ transform: 'scale(0.7)' }, { transform: 'scale(1.06)' }, { transform: 'none' }], 250)
+  }
 }
 
 function nextWord(): void {
@@ -129,9 +133,13 @@ function moveCard(offset: number): void {
   card.style.transform = offset ? `translateX(${offset}px) rotate(${offset / 30}deg)` : ''
 }
 
+function prefersReducedMotion(): boolean {
+  return matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
 function slideCards(outgoing: HTMLElement, from: string): void {
   stage.querySelector('.outgoing')?.remove()
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  if (prefersReducedMotion()) return
   outgoing.className = 'outgoing'
   outgoing.inert = true
   for (const node of [outgoing, ...outgoing.querySelectorAll('[id]')]) node.removeAttribute('id')

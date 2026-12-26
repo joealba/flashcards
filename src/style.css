@@ -1,25 +1,43 @@
 :root {
   color-scheme: light dark;
-  --accent: #5856d6;
-  --accent-text: #5856d6;
-  --background: #f2f2f7;
+
+  /* The school's colors, from https://www.spvri.org/ */
+  --gold: #f9c256;
+  --charcoal: #323236;
+  --periwinkle: #aab6df;
+  --light-gray: #f3f3f3;
+
+  /* Darker edges that make the buttons look pressable */
+  --gold-edge: #d1982a;
+  --periwinkle-edge: #7f8dbd;
+
+  --banner: var(--gold);
+  --banner-text: var(--charcoal);
+  --background: #fff;
   --surface: #fff;
-  --text: #000;
-  --secondary: #66666b;
-  --border: #c6c6c8;
+  --field: var(--light-gray);
+  --text: var(--charcoal);
+  --secondary-text: #5f5f66;
+  --outline: var(--charcoal);
+  --border: var(--charcoal);
+  --track: var(--light-gray);
   --warning: #a14a00;
   font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --accent-text: #9f9dff;
-    --background: #000;
-    --surface: #1c1c1e;
+    --banner: #27272b;
+    --banner-text: var(--gold);
+    --background: var(--charcoal);
+    --surface: #434348;
+    --field: var(--charcoal);
     --text: #fff;
-    --secondary: #a0a0a6;
-    --border: #48484a;
-    --warning: #ffb057;
+    --secondary-text: #c9c9cf;
+    --outline: var(--gold);
+    --border: #94949c;
+    --track: #55555b;
+    --warning: var(--gold);
   }
 }
 
@@ -32,7 +50,15 @@
   display: none !important;
 }
 
+html {
+  /* Shows when the page is pulled past its top or bottom. */
+  background: var(--banner);
+}
+
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
   background: var(--background);
   color: var(--text);
   overflow-x: clip;
@@ -44,41 +70,51 @@ svg {
   flex: none;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 2.25;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
+/* The curved banner at the top */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 32px
+    max(16px, env(safe-area-inset-left));
+  border-radius: 0 0 50% 50% / 0 0 32px 32px;
+  background: var(--banner);
+  color: var(--banner-text);
+}
+
 main {
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
-  min-height: 100dvh;
-  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
-    max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  gap: 12px;
+  padding: 12px max(24px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom))
+    max(24px, env(safe-area-inset-left));
   text-align: center;
 }
 
-header {
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
-}
-
 h1 {
-  max-width: 20em;
-  font-size: 1.4rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
   text-wrap: balance;
 }
 
 h2 {
-  font-size: 1.2rem;
+  font-size: 1.3rem;
+  font-weight: 800;
 }
 
 .small {
-  color: var(--secondary);
-  font-size: 0.875rem;
+  color: var(--secondary-text);
+  font-size: 0.9rem;
 }
 
 #notice:empty,
@@ -98,37 +134,58 @@ button {
   border: 0;
   border-radius: 999px;
   background: none;
-  color: var(--accent-text);
+  color: var(--text);
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   touch-action: manipulation;
 }
 
 button:disabled {
-  opacity: 0.4;
+  opacity: 0.45;
   cursor: default;
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent-text);
+  outline: 3px solid var(--outline);
   outline-offset: 3px;
 }
 
+.primary,
+.secondary {
+  min-height: 54px;
+  padding: 0 1.4em;
+  background: var(--fill);
+  box-shadow: 0 5px 0 var(--edge);
+  color: var(--charcoal);
+  font-size: 1.05rem;
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+
 .primary {
-  min-height: 52px;
-  padding: 0 1.6em;
-  background: var(--accent);
-  color: #fff;
+  --fill: var(--gold);
+  --edge: var(--gold-edge);
+}
+
+.secondary {
+  --fill: var(--periwinkle);
+  --edge: var(--periwinkle-edge);
+}
+
+.primary:active,
+.secondary:active {
+  box-shadow: 0 1px 0 var(--edge);
+  transform: translateY(4px);
 }
 
 .round {
+  flex: none;
   width: 48px;
   height: 48px;
   padding: 0;
-  border: 1px solid var(--border);
   background: var(--surface);
-  color: var(--text);
 }
 
 /* Flashcards */
@@ -139,7 +196,7 @@ button:disabled {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 20px;
   width: 100%;
   /* Keep the card phone-sized on big screens so the word stays the focus. */
   max-width: 600px;
@@ -150,16 +207,18 @@ button:disabled {
   align-items: center;
   gap: 0.5em;
   min-height: 44px;
+  font-weight: 700;
   cursor: pointer;
 }
 
 .quiz-switch input {
   appearance: none;
-  width: 56px;
-  height: 30px;
+  width: 60px;
+  height: 34px;
   margin-left: 0.25em;
   border-radius: 999px;
-  background: #8e8e93;
+  background: #85858c;
+  box-shadow: 0 0 0 2px var(--border);
   cursor: pointer;
   transition: background 0.2s;
 }
@@ -169,25 +228,49 @@ button:disabled {
   display: block;
   width: 26px;
   height: 26px;
-  margin: 2px;
+  margin: 4px;
   border-radius: 50%;
   background: #fff;
-  transition: transform 0.2s;
+  transition:
+    transform 0.2s,
+    background 0.2s;
 }
 
 .quiz-switch input:checked {
-  background: #248a3d;
+  background: var(--gold);
 }
 
 .quiz-switch input:checked::before {
+  background: var(--charcoal);
   transform: translateX(26px);
 }
 
 #stage {
   position: relative;
+  isolation: isolate;
   flex: 1 0 200px;
   width: 100%;
-  max-height: 360px;
+  max-height: 340px;
+}
+
+/* Two more cards peeking out, so it looks like a stack */
+#stage::before,
+#stage::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 32px;
+}
+
+#stage::before {
+  background: var(--periwinkle);
+  transform: rotate(-3deg);
+}
+
+#stage::after {
+  background: var(--gold);
+  transform: rotate(2.5deg);
 }
 
 #card,
@@ -196,16 +279,20 @@ button:disabled {
   inset: 0;
   width: 100%;
   height: 100%;
-  padding: 24px;
-  border: 3px solid color-mix(in srgb, var(--accent) 50%, var(--surface));
-  border-radius: 28px;
+  padding: 24px 16px;
+  border: 3px solid var(--border);
+  border-radius: 32px;
   background: var(--surface);
-  box-shadow: 0 6px 24px rgb(0 0 0 / 12%);
   color: var(--text);
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
+}
+
+/* Inside the edge, because gold around it would blend into the cards behind. */
+#card:focus-visible {
+  outline-offset: -10px;
 }
 
 #word,
@@ -215,7 +302,7 @@ button:disabled {
   text-overflow: ellipsis;
   white-space: nowrap;
   /* fitWord in main.ts sets the font size. */
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.3;
 }
 
@@ -224,27 +311,48 @@ button:disabled {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  color: var(--accent-text);
+  gap: 16px;
   font-size: 1.25rem;
 }
 
 #cover svg,
 .outgoing svg {
-  width: 64px;
-  height: 64px;
+  width: 104px;
+  height: 104px;
+  padding: 22px;
+  border-radius: 50%;
+  background: var(--periwinkle);
+  color: var(--charcoal);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
+  gap: 12px;
 }
 
-#progress {
-  font-weight: 500;
+.progress {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 260px);
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
+}
+
+.track {
+  height: 14px;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: var(--track);
+}
+
+#progress-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--gold);
+  transition: width 0.3s;
 }
 
 /* Loading, error and empty screens */
@@ -255,15 +363,15 @@ button:disabled {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 16px;
   max-width: 24em;
 }
 
 .spinner {
-  width: 32px;
-  height: 32px;
-  border: 3px solid var(--border);
-  border-top-color: var(--accent-text);
+  width: 44px;
+  height: 44px;
+  border: 6px solid var(--track);
+  border-top-color: var(--gold);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -279,15 +387,15 @@ button:disabled {
 dialog {
   width: min(480px, calc(100vw - 32px));
   margin: auto;
-  padding: 12px 20px 20px;
-  border: 0;
-  border-radius: 24px;
+  padding: 12px 20px 24px;
+  border: 3px solid var(--border);
+  border-radius: 28px;
   background: var(--surface);
   color: var(--text);
 }
 
 dialog::backdrop {
-  background: rgb(0 0 0 / 45%);
+  background: rgb(50 50 54 / 60%);
 }
 
 dialog form {
@@ -295,19 +403,28 @@ dialog form {
   gap: 10px;
 }
 
+dialog label {
+  font-weight: 700;
+}
+
 .dialog-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 0 -12px;
+  margin: 0 -8px;
+}
+
+#save-settings {
+  background: var(--gold);
+  color: var(--charcoal);
 }
 
 #list-url {
   width: 100%;
   padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--background);
+  border: 2px solid var(--periwinkle-edge);
+  border-radius: 14px;
+  background: var(--field);
   color: var(--text);
   /* Anything under 16px makes iOS zoom in when the field gets focus. */
   font: 1rem system-ui, sans-serif;
@@ -315,5 +432,28 @@ dialog form {
 
 .warning {
   color: var(--warning);
-  font-size: 0.875rem;
+  font-size: 0.9rem;
+}
+
+/* Small phones: keep both buttons on one line and the title short. */
+@media (max-width: 380px) {
+  h1 {
+    font-size: 1.1rem;
+  }
+
+  .primary,
+  .secondary {
+    padding: 0 1em;
+    font-size: 0.95rem;
+  }
+
+  .actions {
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

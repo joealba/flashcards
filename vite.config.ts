@@ -26,8 +26,8 @@ export default defineConfig({
         display: 'standalone',
         start_url: './',
         scope: './',
-        theme_color: '#f2f2f7',
-        background_color: '#f2f2f7',
+        theme_color: '#f9c256',
+        background_color: '#f9c256',
         categories: ['education'],
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
