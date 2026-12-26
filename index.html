@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Spelling Champion Trainer</title>
+    <meta name="description" content="Practice your spelling words one card at a time." />
+    <!-- These colors match --background in src/style.css and the manifest in vite.config.ts. -->
+    <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-title" content="Spelling Champ" />
+    <link rel="icon" type="image/png" href="/icons/favicon.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- Icon shapes: Feather and Lucide (MIT / ISC). -->
+    <svg hidden>
+      <symbol id="i-reload" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></symbol>
+      <symbol id="i-ear" viewBox="0 0 24 24"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0" /><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4" /></symbol>
+      <symbol id="i-speaker" viewBox="0 0 24 24"><path fill="currentColor" d="M11 5 6 9H2v6h4l5 4z" /><path d="M15.54 8.46a5 5 0 0 1 0 7.07" /><path d="M19.07 4.93a10 10 0 0 1 0 14.14" /></symbol>
+    </svg>
+
+    <main>
+      <header>
+        <button id="reload" class="round" type="button" aria-label="Reload list"><svg><use href="#i-reload" /></svg></button>
+        <button class="round open-settings" type="button" aria-label="Settings"><svg><use href="#i-gear" /></svg></button>
+      </header>
+      <h1>Fifth grade spelling champion trainer</h1>
+      <p id="notice" class="small" role="status"></p>
+
+      <section id="flashcards" hidden>
+        <label class="quiz-switch" title="Each word is read aloud but hidden. Spell it, then tap the card to check.">
+          <svg><use href="#i-ear" /></svg>
+          Quiz mode
+          <input id="quiz-mode" type="checkbox" role="switch" />
+        </label>
+
+        <div id="stage">
+          <button id="card" type="button">
+            <span id="word"></span>
+            <span id="cover"><svg><use href="#i-ear" /></svg><span id="cover-text"></span></span>
+          </button>
+        </div>
+
+        <div class="actions">
+          <button id="say" class="primary" type="button"><svg><use href="#i-speaker" /></svg><span id="say-label"></span></button>
+          <button id="next" type="button">Next word</button>
+        </div>
+        <p id="progress"></p>
+        <p id="hint" class="small"></p>
+      </section>
+
+      <section id="loading" class="message" role="status" hidden>
+        <div class="spinner"></div>
+        <p>Loading words…</p>
+      </section>
+
+      <section id="failed" class="message" hidden>
+        <h2>Couldn't load the words</h2>
+        <p id="failed-message" role="alert"></p>
+        <button id="retry" class="primary" type="button">Try again</button>
+        <button class="open-settings" type="button">Change link</button>
+      </section>
+
+      <section id="empty" class="message" hidden>
+        <h2>No word list yet</h2>
+        <p>Add the link to your spelling list to get started.</p>
+        <button class="primary open-settings" type="button">Add word list</button>
+      </section>
+    </main>
+
+    <dialog id="settings" aria-labelledby="settings-title">
+      <form method="dialog" novalidate>
+        <div class="dialog-bar">
+          <button id="cancel-settings" type="button">Cancel</button>
+          <h2 id="settings-title">Settings</h2>
+          <button id="save-settings" type="submit">Save</button>
+        </div>
+        <label for="list-url">Word list link</label>
+        <input id="list-url" type="text" inputmode="url" placeholder="https://gist.github.com/…" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="url-error url-help" />
+        <p id="url-error" class="warning" role="alert"></p>
+        <p id="url-help" class="small">
+          Paste the link to a GitHub gist or a plain-text file. Put one word on each line. Lines starting with # are skipped.
+          Gists work best, because some websites don't let other apps read their files.
+        </p>
+      </form>
+    </dialog>
+
+    <noscript>Turn on JavaScript to practice your words.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
