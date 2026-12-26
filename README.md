@@ -2,6 +2,8 @@
 
 A web app that loads a spelling list from a public plain-text link (such as a GitHub gist) and shows the words one at a time in random order. Swipe left to see the next word, or use the *Next word* button or the right arrow key. After every word has been shown, the list reshuffles and a new round starts. In quiz mode, each word is read aloud and stays hidden until the card is tapped.
 
+**Open it:** https://joealba.github.io/flashcards/
+
 It's a progressive web app: it can be installed on a phone, tablet or computer, and works offline after the first visit.
 
 ## Word list format
@@ -38,11 +40,13 @@ npm run preview   # serve dist/, with the service worker
 
 ## Hosting
 
-Upload `dist/` to any static host, at the root or in a subfolder. It must be served over HTTPS (except on localhost), or browsers won't install it or run it offline.
+Every push to `main` is tested, built and deployed to GitHub Pages by `.github/workflows/deploy.yml`.
+
+To host it somewhere else, upload `dist/` to any static host, at the root or in a subfolder. It must be served over HTTPS (except on localhost), or browsers won't install it or run it offline.
 
 To install it on an iPhone or iPad, open the site in Safari and choose *Share → Add to Home Screen*. In Chrome or Edge, use the install button in the address bar or menu.
 
-After you upload a new version, each device downloads it in the background the next time the app opens, and shows it the time after that.
+After a new version is deployed, each device downloads it in the background the next time the app opens, and shows it the time after that.
 
 ## Moving from the iOS app
 

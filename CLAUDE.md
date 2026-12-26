@@ -19,6 +19,7 @@ Keep this file current: when a command, version or process below changes, update
 | `src/style.css` | Styles, light and dark |
 | `src/*.test.ts` | Vitest tests, next to the code they test |
 | `public/icons/` | App icons. The maskable one has extra padding so Android can crop it. |
+| `.github/workflows/deploy.yml` | Tests and builds, then deploys `main` to GitHub Pages |
 | `vite.config.ts` | Build settings, web app manifest and service worker (`vite-plugin-pwa`) |
 
 ## Key facts
@@ -33,7 +34,7 @@ Keep this file current: when a command, version or process below changes, update
 - **Silent switch:** the iOS app played words on a muted phone. `speaker.ts` asks for the same in Safari (`navigator.audioSession`), but it hasn't been checked on a real iPhone.
 - **Public pages for the iOS app:** the [privacy policy](https://gist.github.com/joealba/d7192b0b9c831293a80aed7be5c5ac88) and [support page](https://gist.github.com/joealba/50bf78a55a875eb44a99dd21e37c4139) describe that app, not this one. Update or retire them when it's retired.
 - **Privacy:** don't add analytics, ads or tracking, and don't send user or device data anywhere.
-- **Hosting:** none is set up yet. `base: './'` lets `dist/` run from a domain root or a subfolder. It needs HTTPS (localhost is exempt).
+- **Hosting:** GitHub Pages, at https://joealba.github.io/flashcards/. `.github/workflows/deploy.yml` tests and builds every pull request, and deploys every push to `main`. `base: './'` lets `dist/` run from a domain root or a subfolder.
 
 ## Commands
 
@@ -53,7 +54,7 @@ npm run preview     # serve dist/; use this to check install and offline behavio
 ## Conventions
 
 - **Commits:** conventional commits (`feat(scope): …`, `build(deps): …`). Commit messages don't mention tools. Keep each commit atomic.
-- **Remote:** `git@github.com:joealba/flashcards.git` (private; push over SSH, since HTTPS has no saved login). Default branch `main`.
+- **Remote:** `git@github.com:joealba/flashcards.git` (public, which free GitHub Pages requires, so never commit secrets; push over SSH, since HTTPS has no saved login). Default branch `main`.
 - **UI:** user-facing text is aimed at a 5th grader. Keep it short and friendly. Don't hyphenate or wrap words on the card; `fitWord` shrinks long ones.
 - **Accessibility:** everything a swipe or tap does also works from the keyboard and a screen reader ("Next word" button, right arrow key, card as a button). A hidden quiz word must not be in the page.
 - **Logic stays testable:** keep `wordList`, `wordDeck` and `wordStore` free of DOM code.
